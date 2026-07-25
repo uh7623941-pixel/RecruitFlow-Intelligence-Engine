@@ -100,3 +100,41 @@ pre {
     font-size: 20px;
 
 }
+.dashboard-cards {
+
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    width: 200px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+
+.card h3 {
+
+    color: #555;
+
+}
+
+
+.card h1 {
+
+    color: #1e3a8a;
+
+}

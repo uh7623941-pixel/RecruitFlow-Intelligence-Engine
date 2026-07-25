@@ -1,12 +1,14 @@
 async function uploadResume() {
 
     let fileInput = document.getElementById("resumeFile");
+
     let file = fileInput.files[0];
 
 
     if (!file) {
 
         alert("Please select a resume");
+
         return;
 
     }
@@ -17,8 +19,9 @@ async function uploadResume() {
     formData.append("file", file);
 
 
+
     document.getElementById("result").innerHTML =
-    "<h3>⏳ Analyzing Resume...</h3>";
+        "<h3>⏳ Analyzing Resume...</h3>";
 
 
 
@@ -31,11 +34,12 @@ async function uploadResume() {
     );
 
 
+
     let data = await response.json();
 
 
 
-    if(data.success) {
+    if (data.success) {
 
 
         document.getElementById("result").innerHTML = `
@@ -44,7 +48,9 @@ async function uploadResume() {
 
             <h2>Candidate Analysis</h2>
 
-            <p><b>File:</b> ${data.filename}</p>
+            <p>
+            <b>File:</b> ${data.filename}
+            </p>
 
 
             <h3>AI Report</h3>
@@ -63,44 +69,76 @@ ${data.ai_analysis}
 
     else {
 
-        document.getElementById("result").innerHTML =
-        `
+
+        document.getElementById("result").innerHTML = `
+
         <h3>Error</h3>
-        <p>${data.error}</p>
+
+        <p>
+        ${data.error}
+        </p>
+
         `;
+
 
     }
 
+
 }
+
+
+
+
 async function loadDashboard(){
 
+
     let response = await fetch("/dashboard");
+
 
     let data = await response.json();
 
 
-    document.getElementById("dashboardResult").innerHTML = `
-
-        <h3>Total Resumes:
-        ${data.dashboard.total_resumes}
-        </h3>
-
-    `;
-
-}
-async function loadDashboard(){
-
-    let response = await fetch("/dashboard");
-
-    let data = await response.json();
-
 
     document.getElementById("dashboardResult").innerHTML = `
+
+
+
+    <div class="card">
+
 
         <h3>
-        Total Resumes: ${data.dashboard.total_resumes}
+        Total Resumes
         </h3>
 
+
+        <h1>
+        ${data.dashboard.total_resumes}
+        </h1>
+
+
+    </div>
+
+
+
+
+    <div class="card">
+
+
+        <h3>
+        System Status
+        </h3>
+
+
+        <h1>
+        Active
+        </h1>
+
+
+    </div>
+
+
+
     `;
+
 
 }

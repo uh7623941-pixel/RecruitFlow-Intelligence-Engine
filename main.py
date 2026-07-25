@@ -114,7 +114,7 @@ View Dashboard
 
 
 
-<div id="dashboardResult">
+<div id="dashboardResult" class="dashboard-cards">
 
 </div>
 
