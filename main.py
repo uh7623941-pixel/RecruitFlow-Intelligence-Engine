@@ -1,9 +1,8 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse
 
-from app.routes.upload_routes import router
-from app.database.database import create_database
+from app.routes import upload_routes
 
 
 print(">>> MAIN.PY LOADED <<<")
@@ -11,12 +10,18 @@ print(">>> MAIN.PY LOADED <<<")
 
 app = FastAPI(
     title="RecruitFlow Intelligence Engine",
+    description="AI Powered Resume Analysis System",
     version="1.0"
 )
 
 
-# Connect Frontend Folder
+# Include API Routes
+app.include_router(
+    upload_routes.router
+)
 
+
+# Frontend files connect karne ke liye
 app.mount(
     "/frontend",
     StaticFiles(directory="frontend"),
@@ -24,21 +29,35 @@ app.mount(
 )
 
 
-# Home Page
-
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def home():
 
-    return FileResponse(
-        "frontend/index.html"
-    )
+    return """
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>RecruitFlow Intelligence Engine</title>
+        <link rel="stylesheet" href="/frontend/style.css">
+    </head>
 
+    <body>
 
-# Create Database
+        <div class="container">
 
-create_database()
+            <h1>RecruitFlow Intelligence Engine</h1>
 
+            <p>
+            AI Powered Resume Analysis System
+            </p>
 
-# Include API Routes
+            <a href="/docs">
+                Open API Documentation
+            </a>
 
-app.include_router(router)
+        </div>
+
+        <script src="/frontend/script.js"></script>
+
+    </body>
+    </html>
+    """
