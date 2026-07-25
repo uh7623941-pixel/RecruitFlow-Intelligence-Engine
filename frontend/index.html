@@ -1,59 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
 
-    <meta charset="UTF-8">
+<title>RecruitFlow Intelligence Engine</title>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>RecruitFlow Intelligence Engine</title>
-
-    <link rel="stylesheet" href="/frontend/style.css">
+<link rel="stylesheet" href="/frontend/style.css">
 
 </head>
 
+
 <body>
 
-    <div class="container">
 
-        <h1>RecruitFlow Intelligence Engine</h1>
+<div class="container">
 
-        <p class="subtitle">
-            AI Powered Resume Analysis System
-        </p>
 
-        <div class="upload-box">
+<h1>
+RecruitFlow Intelligence Engine
+</h1>
 
-            <h2>Upload Resume</h2>
 
-            <input
-                type="file"
-                id="resumeFile"
-                accept=".pdf,.doc,.docx"
-            >
+<p>
+AI Powered Resume Analysis System
+</p>
 
-            <br><br>
 
-            <button onclick="uploadResume()">
-                Analyze Resume
-            </button>
 
-        </div>
+<div class="upload-box">
 
-        <div class="result-box">
 
-            <h2>Candidate Analysis</h2>
+<h2>
+Upload Resume
+</h2>
 
-            <pre id="result">
-Result will appear here...
-            </pre>
 
-        </div>
+<input 
+type="file" 
+id="resumeFile"
+accept=".pdf,.docx"
+>
 
-    </div>
 
-    <script src="/frontend/script.js"></script>
+<button onclick="uploadResume()">
+Analyze Resume
+</button>
+
+
+</div>
+
+
+<div id="result"></div>
+
+
+</div>
+
+
+
+<script src="/frontend/script.js"></script>
+
 
 </body>
 
