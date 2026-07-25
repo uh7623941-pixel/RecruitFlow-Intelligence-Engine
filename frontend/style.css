@@ -138,3 +138,62 @@ pre {
     color: #1e3a8a;
 
 }
+.navbar {
+
+    background: white;
+
+    padding: 20px 40px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-radius: 12px;
+
+    margin-bottom: 30px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+
+.navbar h2 {
+
+    color: #1e3a8a;
+
+    margin: 0;
+
+}
+
+
+.navbar span {
+
+    color: #555;
+
+    font-size: 16px;
+
+}
+
+
+.resume-card {
+
+    background: white;
+
+    padding: 20px;
+
+    margin-top: 15px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+
+.resume-card button {
+
+    margin-top: 10px;
+
+}

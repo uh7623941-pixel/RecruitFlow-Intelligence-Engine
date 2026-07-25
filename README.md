@@ -1,41 +1,60 @@
-# RecruitFlow Intelligence Engine (RIE)
+# 🚀 RecruitFlow Intelligence Engine
 
-An AI-powered Resume Intelligence Engine built with **FastAPI** and **Google Gemini AI**.
+## AI Powered Resume Analysis System
 
-## 📌 Project Overview
+RecruitFlow Intelligence Engine is an AI-based resume analysis platform that automatically uploads, parses, and analyzes resumes using Gemini AI.
 
-RecruitFlow Intelligence Engine is an AI-based resume analysis system that helps recruiters analyze candidate resumes quickly.
-
-The system extracts information from uploaded resumes, processes candidate data, and generates intelligent insights using Artificial Intelligence.
+The system helps recruiters quickly understand candidate profiles, skills, education, experience, and suitable job roles.
 
 ---
 
-## 🚀 Features
+## ✨ Features
 
-- Upload PDF & DOCX resumes
-- Resume text extraction
-- AI-powered resume analysis
-- Candidate information extraction
-- Skill identification
-- Job role suggestions
-- SQLite database storage
-- Search resumes
-- Delete resumes
-- Generate PDF reports
-- Dashboard statistics
+✅ Resume Upload (PDF/DOCX)
+
+✅ AI Resume Analysis using Gemini AI
+
+✅ Automatic Resume Parsing
+
+✅ Candidate Summary Generation
+
+✅ Skills Extraction
+
+✅ Education & Experience Analysis
+
+✅ Suggested Job Roles
+
+✅ Resume Database Management
+
+✅ Search Resume
+
+✅ Delete Resume
+
+✅ Download AI Report PDF
+
+✅ Dashboard Analytics
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠 Tech Stack
 
+### Backend
 - Python
 - FastAPI
-- Google Gemini API
 - SQLite
+
+### AI
+- Google Gemini API
+
+### Frontend
+- HTML
+- CSS
+- JavaScript
+
+### Libraries
 - PyPDF2
-- Python-docx
-- ReportLab
-- Uvicorn
+- python-docx
+- google-genai
 
 ---
 

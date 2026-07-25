@@ -8,7 +8,6 @@ async function uploadResume() {
     if (!file) {
 
         alert("Please select a resume");
-
         return;
 
     }
@@ -34,7 +33,6 @@ async function uploadResume() {
     );
 
 
-
     let data = await response.json();
 
 
@@ -48,12 +46,14 @@ async function uploadResume() {
 
             <h2>Candidate Analysis</h2>
 
+
             <p>
             <b>File:</b> ${data.filename}
             </p>
 
 
             <h3>AI Report</h3>
+
 
             <pre>
 ${data.ai_analysis}
@@ -83,8 +83,8 @@ ${data.ai_analysis}
 
     }
 
-
 }
+
 
 
 
@@ -139,6 +139,190 @@ async function loadDashboard(){
 
 
     `;
+
+
+}
+
+
+
+
+
+
+
+async function loadResumes(){
+
+
+    let response = await fetch("/resumes");
+
+
+    let data = await response.json();
+
+
+
+    let html = "";
+
+
+
+    data.data.forEach(resume => {
+
+
+
+        html += `
+
+
+        <div class="resume-card">
+
+
+            <h3>
+            ${resume.filename}
+            </h3>
+
+
+            <p>
+            File Type: ${resume.file_type}
+            </p>
+
+
+
+            <button onclick="downloadPDF(${resume.id})">
+
+            Download PDF
+
+            </button>
+
+
+        </div>
+
+
+        `;
+
+
+    });
+
+
+
+    document.getElementById("resumeList").innerHTML = html;
+
+
+}
+
+
+
+
+
+
+
+function downloadPDF(id){
+
+
+    window.open(
+
+        `/download-pdf/${id}`,
+
+        "_blank"
+
+    );
+
+
+}async function searchResume(){
+
+
+    let name = document.getElementById("searchName").value;
+
+
+    if(!name){
+
+        alert("Enter filename");
+
+        return;
+
+    }
+
+
+    let response = await fetch(
+        `/search-resume/${name}`
+    );
+
+
+    let data = await response.json();
+
+
+
+    let html = "";
+
+
+
+    data.results.forEach(resume => {
+
+
+        html += `
+
+
+        <div class="resume-card">
+
+
+        <h3>
+        ${resume.filename}
+        </h3>
+
+
+        <button onclick="deleteResume(${resume.id})">
+        Delete
+        </button>
+
+
+        </div>
+
+
+        `;
+
+
+    });
+
+
+
+    document.getElementById("searchResult").innerHTML = html;
+
+
+}
+
+
+
+
+
+
+
+async function deleteResume(id){
+
+
+    let confirmDelete = confirm(
+        "Are you sure you want to delete?"
+    );
+
+
+    if(!confirmDelete){
+
+        return;
+
+    }
+
+
+
+    let response = await fetch(
+        `/resume/${id}`,
+        {
+            method:"DELETE"
+        }
+    );
+
+
+    let data = await response.json();
+
+
+    alert(data.message);
+
+
+    loadResumes();
 
 
 }

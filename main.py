@@ -53,6 +53,17 @@ RecruitFlow Intelligence Engine
 
 
 <body>
+<nav class="navbar">
+
+    <h2>
+    RecruitFlow AI
+    </h2>
+
+    <span>
+    Resume Intelligence Platform
+    </span>
+
+</nav>
 
 
 <div class="container">
@@ -122,7 +133,49 @@ View Dashboard
 
 </div>
 
+<div class="resume-list-box">
 
+<h2>
+All Resumes
+</h2>
+
+
+<button onclick="loadResumes()">
+View All Resumes
+</button>
+
+
+<div id="resumeList">
+
+</div>
+
+
+</div>
+<div class="search-box">
+
+<h2>
+Search Resume
+</h2>
+
+
+<input 
+type="text"
+id="searchName"
+placeholder="Enter filename"
+>
+
+
+<button onclick="searchResume()">
+Search
+</button>
+
+
+<div id="searchResult">
+
+</div>
+
+
+</div>
 
 </div>
 
