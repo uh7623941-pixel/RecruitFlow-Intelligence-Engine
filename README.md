@@ -216,3 +216,18 @@ http://127.0.0.1:8000/docs
 **Umme Hani**
 
 BCA Student | AI & Software Development Enthusiast
+# 📸 Screenshots
+
+## Home Page
+
+![Home](screenshots/home.png)
+
+
+## Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+
+## AI Resume Analysis
+
+![Analysis](screenshots/analysis.png)
