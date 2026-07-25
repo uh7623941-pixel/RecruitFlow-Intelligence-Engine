@@ -77,3 +77,26 @@ pre {
     font-family: Arial;
 
 }
+.dashboard-box {
+
+    background: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 15px;
+
+}
+
+
+.dashboard-box h2 {
+
+    color: #1e3a8a;
+
+}
+
+
+#dashboardResult {
+
+    margin-top: 20px;
+    font-size: 20px;
+
+}

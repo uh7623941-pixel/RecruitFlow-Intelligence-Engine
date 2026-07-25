@@ -72,3 +72,19 @@ ${data.ai_analysis}
     }
 
 }
+async function loadDashboard(){
+
+    let response = await fetch("/dashboard");
+
+    let data = await response.json();
+
+
+    document.getElementById("dashboardResult").innerHTML = `
+
+        <h3>Total Resumes:
+        ${data.dashboard.total_resumes}
+        </h3>
+
+    `;
+
+}
