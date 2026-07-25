@@ -15,13 +15,13 @@ app = FastAPI(
 )
 
 
-# Include API Routes
+# API routes
 app.include_router(
     upload_routes.router
 )
 
 
-# Frontend files connect karne ke liye
+# Frontend folder
 app.mount(
     "/frontend",
     StaticFiles(directory="frontend"),
@@ -29,35 +29,111 @@ app.mount(
 )
 
 
+
 @app.get("/", response_class=HTMLResponse)
 def home():
 
     return """
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <title>RecruitFlow Intelligence Engine</title>
-        <link rel="stylesheet" href="/frontend/style.css">
-    </head>
 
-    <body>
+<!DOCTYPE html>
 
-        <div class="container">
+<html>
 
-            <h1>RecruitFlow Intelligence Engine</h1>
+<head>
 
-            <p>
-            AI Powered Resume Analysis System
-            </p>
+<title>
+RecruitFlow Intelligence Engine
+</title>
 
-            <a href="/docs">
-                Open API Documentation
-            </a>
 
-        </div>
+<link rel="stylesheet" href="/frontend/style.css">
 
-        <script src="/frontend/script.js"></script>
 
-    </body>
-    </html>
-    """
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+RecruitFlow Intelligence Engine
+</h1>
+
+
+<p>
+AI Powered Resume Analysis System
+</p>
+
+
+
+<div class="upload-box">
+
+
+<h2>
+Upload Resume
+</h2>
+
+
+<input 
+type="file"
+id="resumeFile"
+accept=".pdf,.docx"
+>
+
+
+<button onclick="uploadResume()">
+Analyze Resume
+</button>
+
+
+</div>
+
+
+
+<div id="result"></div>
+
+
+
+
+<div class="dashboard-box">
+
+
+<h2>
+Dashboard
+</h2>
+
+
+<button onclick="loadDashboard()">
+
+View Dashboard
+
+</button>
+
+
+
+<div id="dashboardResult">
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script src="/frontend/script.js"></script>
+
+
+</body>
+
+</html>
+
+"""
