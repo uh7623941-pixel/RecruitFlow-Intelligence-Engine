@@ -52,3 +52,28 @@ button:hover {
     border-radius: 15px;
     text-align: left;
 }
+.analysis-card {
+
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+
+.analysis-card h2 {
+
+    color: #1e3a8a;
+
+}
+
+
+pre {
+
+    white-space: pre-wrap;
+    font-family: Arial;
+
+}

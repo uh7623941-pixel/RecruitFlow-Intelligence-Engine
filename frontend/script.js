@@ -1,15 +1,14 @@
 async function uploadResume() {
 
     let fileInput = document.getElementById("resumeFile");
-
     let file = fileInput.files[0];
 
 
     if (!file) {
 
         alert("Please select a resume");
-
         return;
+
     }
 
 
@@ -19,7 +18,8 @@ async function uploadResume() {
 
 
     document.getElementById("result").innerHTML =
-        "Analyzing Resume...";
+    "<h3>⏳ Analyzing Resume...</h3>";
+
 
 
     let response = await fetch(
@@ -34,14 +34,41 @@ async function uploadResume() {
     let data = await response.json();
 
 
-    document.getElementById("result").innerHTML = `
 
-        <h2>Candidate Analysis</h2>
+    if(data.success) {
 
-        <pre>
+
+        document.getElementById("result").innerHTML = `
+
+        <div class="analysis-card">
+
+            <h2>Candidate Analysis</h2>
+
+            <p><b>File:</b> ${data.filename}</p>
+
+
+            <h3>AI Report</h3>
+
+            <pre>
 ${data.ai_analysis}
-        </pre>
+            </pre>
 
-    `;
+
+        </div>
+
+        `;
+
+
+    }
+
+    else {
+
+        document.getElementById("result").innerHTML =
+        `
+        <h3>Error</h3>
+        <p>${data.error}</p>
+        `;
+
+    }
 
 }
