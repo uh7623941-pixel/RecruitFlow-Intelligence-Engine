@@ -1,71 +1,47 @@
 async function uploadResume() {
 
-    const fileInput = document.getElementById("resumeFile");
+    let fileInput = document.getElementById("resumeFile");
 
-    const resultBox = document.getElementById("result");
+    let file = fileInput.files[0];
 
 
-    if (fileInput.files.length === 0) {
+    if (!file) {
 
-        resultBox.innerHTML = "Please select a resume file.";
+        alert("Please select a resume");
 
         return;
-
     }
 
 
-    const file = fileInput.files[0];
-
-
-    const formData = new FormData();
+    let formData = new FormData();
 
     formData.append("file", file);
 
 
-
-    resultBox.innerHTML = "Analyzing resume... Please wait.";
-
-
-
-    try {
+    document.getElementById("result").innerHTML =
+        "Analyzing Resume...";
 
 
-        const response = await fetch(
-            "http://127.0.0.1:8000/upload-resume",
-            {
-
-                method: "POST",
-
-                body: formData
-
-            }
-        );
+    let response = await fetch(
+        "/upload-resume",
+        {
+            method: "POST",
+            body: formData
+        }
+    );
 
 
-
-        const data = await response.json();
-
+    let data = await response.json();
 
 
-        resultBox.innerHTML = JSON.stringify(
-            data,
-            null,
-            2
-        );
+    document.getElementById("result").innerHTML = `
 
+        <h2>Candidate Analysis</h2>
 
-    }
+        <pre>
+${data.ai_analysis}
+        </pre>
 
-
-    catch(error) {
-
-
-        resultBox.innerHTML =
-        "Error connecting to server.";
-
-
-        console.log(error);
-
-    }
+    `;
 
 }
